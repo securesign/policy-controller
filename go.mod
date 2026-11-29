@@ -57,10 +57,10 @@ require (
 	golang.org/x/time v0.16.0
 	google.golang.org/grpc v1.85.0
 	google.golang.org/protobuf v1.36.12
-	k8s.io/api v0.37.2
-	k8s.io/apimachinery v0.37.2
-	k8s.io/client-go v0.37.2
-	k8s.io/code-generator v0.37.2
+	k8s.io/api v0.37.3
+	k8s.io/apimachinery v0.37.3
+	k8s.io/client-go v0.37.3
+	k8s.io/code-generator v0.37.3
 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad
 	knative.dev/hack v0.0.0-20260428014158-b2a37f1b6e7b
 	knative.dev/hack/schema v0.0.0-20260428014158-b2a37f1b6e7b
@@ -323,7 +323,7 @@ require (
 replace github.com/golang/glog => github.com/jdolitsky/glog v0.0.0-20210820115315-9ef845f417d8
 
 // knative deps require to use an old k8s.io/gengo so we need to replace these ones
-replace k8s.io/code-generator => k8s.io/code-generator v0.37.2
+replace k8s.io/code-generator => k8s.io/code-generator v0.37.3
 
 // Pin otel packages to v1.44.0 to avoid webhook crashes (v1.45.0 causes exit code 2)
 replace (
