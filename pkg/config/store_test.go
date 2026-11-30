@@ -187,4 +187,3 @@ func TestFromContextOrDefaultsWithOCI11(t *testing.T) {
 		t.Errorf("Context EnableOCI11 = %v, want true", cfg.EnableOCI11)
 	}
 }
-
