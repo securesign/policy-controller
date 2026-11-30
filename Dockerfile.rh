@@ -1,5 +1,5 @@
 ## Build stage
-FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:ecfbfea4a8c479a9ae9655ef6bdb692fcdd2d1bdfcea86ad7b168de147a852a2 AS build-env
+FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:d467639b9dae1b0ecdf38eed2b78d1399a97f51c3f4122ad11588b4600a0db33 AS build-env
 WORKDIR /opt/app-root/src/
 USER root
 ENV GOEXPERIMENT=strictfipsruntime
