@@ -80,3 +80,110 @@ func TestStoreLoadWithContextOrDefaults(t *testing.T) {
 		})
 	}
 }
+
+func TestEnableOCI11Config(t *testing.T) {
+	tests := []struct {
+		name      string
+		data      map[string]string
+		wantOCI11 bool
+		wantErr   bool
+	}{
+		{
+			name:      "enable-oci11 true",
+			data:      map[string]string{"enable-oci11": "true"},
+			wantOCI11: true,
+			wantErr:   false,
+		},
+		{
+			name:      "enable-oci11 false",
+			data:      map[string]string{"enable-oci11": "false"},
+			wantOCI11: false,
+			wantErr:   false,
+		},
+		{
+			name:      "enable-oci11 not set (default false)",
+			data:      map[string]string{},
+			wantOCI11: false,
+			wantErr:   false,
+		},
+		{
+			name:    "enable-oci11 invalid value",
+			data:    map[string]string{"enable-oci11": "not-a-boolean"},
+			wantErr: true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			cfg, err := NewPolicyControllerConfigFromMap(tt.data)
+
+			if (err != nil) != tt.wantErr {
+				t.Errorf("NewPolicyControllerConfigFromMap() error = %v, wantErr %v", err, tt.wantErr)
+				return
+			}
+
+			if !tt.wantErr {
+				if cfg.EnableOCI11 != tt.wantOCI11 {
+					t.Errorf("EnableOCI11 = %v, want %v", cfg.EnableOCI11, tt.wantOCI11)
+				}
+			}
+		})
+	}
+}
+
+func TestInsecureRegistriesConfig(t *testing.T) {
+	tests := []struct {
+		name string
+		data map[string]string
+		want []string
+	}{
+		{
+			name: "single registry",
+			data: map[string]string{"insecure-registries": "registry.local:5000"},
+			want: []string{"registry.local:5000"},
+		},
+		{
+			name: "multiple registries with whitespace",
+			data: map[string]string{"insecure-registries": "registry.local:5000, other.example.com ,"},
+			want: []string{"registry.local:5000", "other.example.com"},
+		},
+		{
+			name: "not set (default empty)",
+			data: map[string]string{},
+			want: nil,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			cfg, err := NewPolicyControllerConfigFromMap(tt.data)
+			if err != nil {
+				t.Fatalf("NewPolicyControllerConfigFromMap() error = %v", err)
+			}
+			if diff := cmp.Diff(tt.want, cfg.InsecureRegistries); diff != "" {
+				t.Errorf("InsecureRegistries mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+func TestFromContextOrDefaultsWithOCI11(t *testing.T) {
+	// Test default returns EnableOCI11 = false
+	cfg := FromContextOrDefaults(context.Background())
+	if cfg.EnableOCI11 != false {
+		t.Errorf("Default EnableOCI11 = %v, want false", cfg.EnableOCI11)
+	}
+
+	// Test with EnableOCI11 = true in context
+	customCfg := &PolicyControllerConfig{
+		NoMatchPolicy:          DenyAll,
+		FailOnEmptyAuthorities: true,
+		EnableOCI11:            true,
+	}
+	ctx := ToContext(context.Background(), customCfg)
+
+	cfg = FromContextOrDefaults(ctx)
+	if cfg.EnableOCI11 != true {
+		t.Errorf("Context EnableOCI11 = %v, want true", cfg.EnableOCI11)
+	}
+}

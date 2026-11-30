@@ -54,8 +54,8 @@ import (
 	pbcommon "github.com/sigstore/protobuf-specs/gen/pb-go/common/v1"
 	"github.com/sigstore/sigstore-go/pkg/root"
 	"github.com/sigstore/sigstore/pkg/cryptoutils"
-	"github.com/sigstore/sigstore/pkg/fulcioroots"
-	"github.com/sigstore/sigstore/pkg/tuf"
+	"github.com/sigstore/sigstore/pkg/fulcioroots" //nolint:staticcheck // deprecated in sigstore v1.11; needs migration to sigstore-go TUF
+	"github.com/sigstore/sigstore/pkg/tuf"         //nolint:staticcheck // deprecated in sigstore v1.11; needs migration to sigstore-go TUF
 	admissionv1 "k8s.io/api/admission/v1"
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -3583,6 +3583,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 	ctx = policycontrollerconfig.ToContext(ctx, cfg)
 
 	// Mock successful OCI 1.1 discovery
+	//nolint:unparam // Success-only mock must retain the original function signature.
 	ociremoteResolveDigest = func(ref name.Reference, opts ...remote.Option) (name.Digest, error) {
 		return name.MustParseReference("example.com/test@sha256:abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234").(name.Digest), nil
 	}
@@ -3599,6 +3600,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 		},
 	}
 
+	//nolint:unparam // Success-only mock must retain the original function signature.
 	ociremoteReferrers = func(d name.Digest, artifactType string, opts ...remote.Option) (*v1.IndexManifest, error) {
 		return mockManifest, nil
 	}
@@ -3606,6 +3608,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 	// Create a mock signed image with DSSE envelope
 	dsseContent := []byte(`{"payload":"eyJmb28iOiJiYXIifQ==","signatures":[{"sig":"c2lnbmF0dXJl"}]}`)
 
+	//nolint:unparam // Success-only mock must retain the original function signature.
 	ociremoteSignedImage = func(ref name.Reference, opts ...remote.Option) (oci.SignedImage, error) {
 		return &mockSignedImage{
 			layers: []v1.Layer{
@@ -3616,6 +3619,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 
 	// Should call OCI 1.1 path, not legacy
 	legacyCalled := false
+	//nolint:unparam // Failure-only mock must retain the original function signature.
 	cosignVerifyAttestations = func(ctx context.Context, ref name.Reference, co *cosign.CheckOpts, nameOpts ...name.Option) ([]oci.Signature, bool, error) {
 		legacyCalled = true
 		return nil, false, errors.New("should not call legacy")
@@ -4241,5 +4245,55 @@ func TestDiscoverAttestationsOCI11PartialProcessingFailure(t *testing.T) {
 	}
 	if len(sigs) != 2 {
 		t.Errorf("Expected 2 signatures (second failed), got %d", len(sigs))
+	}
+}
+
+func TestParseReferenceInsecureRegistries(t *testing.T) {
+	tests := []struct {
+		name               string
+		image              string
+		insecureRegistries []string
+		wantScheme         string
+	}{{
+		name:       "no insecure registries configured",
+		image:      "registry.local:5000/repo/image:tag",
+		wantScheme: "https",
+	}, {
+		name:               "registry listed as insecure",
+		image:              "registry.local:5000/repo/image:tag",
+		insecureRegistries: []string{"registry.local:5000"},
+		wantScheme:         "http",
+	}, {
+		name:               "different registry listed as insecure",
+		image:              "registry.local:5000/repo/image:tag",
+		insecureRegistries: []string{"other.example.com:5000"},
+		wantScheme:         "https",
+	}, {
+		name:               "localhost is insecure by default",
+		image:              "localhost:5000/repo/image:tag",
+		insecureRegistries: nil,
+		wantScheme:         "http",
+	}}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := policycontrollerconfig.ToContext(context.Background(),
+				&policycontrollerconfig.PolicyControllerConfig{InsecureRegistries: tc.insecureRegistries})
+			ref, err := parseReference(ctx, tc.image)
+			if err != nil {
+				t.Fatalf("parseReference() error = %v", err)
+			}
+			if got := ref.Context().Scheme(); got != tc.wantScheme {
+				t.Errorf("parseReference scheme = %q, want %q", got, tc.wantScheme)
+			}
+
+			// The repository variant applies the same config.
+			repo, err := parseRepository(ctx, tc.image[:strings.LastIndex(tc.image, ":")])
+			if err != nil {
+				t.Fatalf("parseRepository() error = %v", err)
+			}
+			if got := repo.Scheme(); got != tc.wantScheme {
+				t.Errorf("parseRepository scheme = %q, want %q", got, tc.wantScheme)
+			}
+		})
 	}
 }
