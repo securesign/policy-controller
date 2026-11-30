@@ -54,8 +54,8 @@ import (
 	pbcommon "github.com/sigstore/protobuf-specs/gen/pb-go/common/v1"
 	"github.com/sigstore/sigstore-go/pkg/root"
 	"github.com/sigstore/sigstore/pkg/cryptoutils"
-	"github.com/sigstore/sigstore/pkg/fulcioroots"
-	"github.com/sigstore/sigstore/pkg/tuf"
+	"github.com/sigstore/sigstore/pkg/fulcioroots" //nolint:staticcheck // deprecated in sigstore v1.11; needs migration to sigstore-go TUF
+	"github.com/sigstore/sigstore/pkg/tuf"         //nolint:staticcheck // deprecated in sigstore v1.11; needs migration to sigstore-go TUF
 	admissionv1 "k8s.io/api/admission/v1"
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -3980,6 +3980,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 	ctx = policycontrollerconfig.ToContext(ctx, cfg)
 
 	// Mock successful OCI 1.1 discovery
+	//nolint:unparam // Success-only mock must retain the original function signature.
 	ociremoteResolveDigest = func(ref name.Reference, opts ...remote.Option) (name.Digest, error) {
 		return name.MustParseReference("example.com/test@sha256:abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234").(name.Digest), nil
 	}
@@ -3996,6 +3997,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 		},
 	}
 
+	//nolint:unparam // Success-only mock must retain the original function signature.
 	ociremoteReferrers = func(d name.Digest, artifactType string, opts ...remote.Option) (*v1.IndexManifest, error) {
 		return mockManifest, nil
 	}
@@ -4003,6 +4005,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 	// Create a mock signed image with DSSE envelope
 	dsseContent := []byte(`{"payload":"eyJmb28iOiJiYXIifQ==","signatures":[{"sig":"c2lnbmF0dXJl"}]}`)
 
+	//nolint:unparam // Success-only mock must retain the original function signature.
 	ociremoteSignedImage = func(ref name.Reference, opts ...remote.Option) (oci.SignedImage, error) {
 		return &mockSignedImage{
 			layers: []v1.Layer{
@@ -4013,6 +4016,7 @@ func TestValidAttestationsOCI11Enabled_DISABLED(t *testing.T) {
 
 	// Should call OCI 1.1 path, not legacy
 	legacyCalled := false
+	//nolint:unparam // Failure-only mock must retain the original function signature.
 	cosignVerifyAttestations = func(ctx context.Context, ref name.Reference, co *cosign.CheckOpts, nameOpts ...name.Option) ([]oci.Signature, bool, error) {
 		legacyCalled = true
 		return nil, false, errors.New("should not call legacy")
