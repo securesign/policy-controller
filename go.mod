@@ -1,6 +1,6 @@
 module github.com/sigstore/policy-controller
 
-go 1.27
+go 1.27.0
 
 require (
 	github.com/Azure/azure-sdk-for-go v68.0.0+incompatible
@@ -30,7 +30,7 @@ require (
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/kelseyhightower/envconfig v1.4.0
 	github.com/konflux-ci/coverport/instrumentation/go v0.0.0-20261120164020-96782a26f0d7
-	github.com/letsencrypt/boulder v0.20260921.0
+	github.com/letsencrypt/boulder v0.20261117.0
 	github.com/mitchellh/go-homedir v1.1.0
 	github.com/mitchellh/mapstructure v1.5.1-0.20231216201459-8508981c8b6c
 	github.com/natefinch/atomic v1.0.1
