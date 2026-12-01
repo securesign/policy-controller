@@ -523,8 +523,8 @@ github.com/lestrrat-go/jwx/v3 v3.3.0 h1:OXcYvQOQ7cxWzeZ/Q9sYk8ABe/kCSI371WmuACiC
 github.com/lestrrat-go/jwx/v3 v3.3.0/go.mod h1:eIJhDcKHBwcgxqv8RiIylV67TVl1wJp/265IAHY1Db8=
 github.com/lestrrat-go/option/v2 v2.0.0 h1:XxrcaJESE1fokHy3FpaQ/cXW8ZsIdWcdFzzLOcID3Ss=
 github.com/lestrrat-go/option/v2 v2.0.0/go.mod h1:oSySsmzMoR0iRzCDCaUfsCzxQHUEuhOViQObyy7S6Vg=
-github.com/letsencrypt/boulder v0.20260921.0 h1:+7JY/LLJvE0blqELblgP63FOwkE94+udD/5483HeHpE=
-github.com/letsencrypt/boulder v0.20260921.0/go.mod h1:KViRlE3VxbUbyh3mtzOE7o2zV2QelFUjSg+X9CHPP6U=
+github.com/letsencrypt/boulder v0.20261117.0 h1:1fMyOMoNq66zJrewSOkTrJuBClf7x2V0DbctNW8yKOs=
+github.com/letsencrypt/boulder v0.20261117.0/go.mod h1:D/ETol78Lc3z+dkoU2L35G6ufJMui558mgjgYyjUcAk=
 github.com/lib/pq v1.10.9 h1:YXG7RB+JIjhP29X+OtkiDnYaXQwpS4JEWq7dtCCRUEw=
 github.com/lib/pq v1.10.9/go.mod h1:AlVN5x4E4T544tWzH6hKfbfQvm3HdbOxrmggDNAPY9o=
 github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
