@@ -14,7 +14,7 @@ require (
 	github.com/docker/docker-credential-helpers v0.9.14
 	github.com/docker/go-connections v0.8.2
 	github.com/go-jose/go-jose/v4 v4.1.9
-	github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7
+	github.com/google/go-cmp v0.7.1-0.20261113204449-d48f6b5daa4a
 	github.com/google/go-containerregistry v0.22.1
 	github.com/google/go-containerregistry/pkg/authn/k8schain v0.0.0-20260624172245-e8b2b9e51df6
 	github.com/google/go-containerregistry/pkg/authn/kubernetes v0.0.0-20260624172245-e8b2b9e51df6
@@ -54,7 +54,7 @@ require (
 	github.com/titanous/rocacheck v0.0.0-20171023193734-afe73141d399
 	go.uber.org/zap v1.28.0
 	golang.org/x/crypto v0.61.0
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 	golang.org/x/time v0.16.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
