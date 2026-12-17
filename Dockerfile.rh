@@ -1,5 +1,5 @@
 ## Build stage
-FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:b2cdc27bcb2d06113f782b6e59767fd681ac3232ecca937c092c7a277f8a1962 AS build-env
+FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:44489bcb1905a55e409ea6712c04163fe33b1c52757b34f05945e53ad5e69097 AS build-env
 WORKDIR /opt/app-root/src/
 USER root
 ENV CGO_ENABLED=0
@@ -19,7 +19,7 @@ RUN go mod edit -godebug=fips140=auto && \
     -o ./policy-controller ./cmd/webhook
 
 # Install stage
-FROM registry.access.redhat.com/ubi9/ubi-minimal:latest@sha256:1d62b1883cb801db5602de69e125bc565651709dd454556f13a722b731445820
+FROM registry.access.redhat.com/ubi9/ubi-minimal:latest@sha256:cdad2bb34938366adda32bf0577b401825b78c0f07bcf2bbd3242b684320a5eb
 COPY --from=build-env /opt/app-root/src/policy-controller /usr/local/bin/policy-controller
 WORKDIR /opt/app-root/src/home
 COPY LICENSE /licenses/LICENSE
