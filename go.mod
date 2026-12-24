@@ -38,6 +38,7 @@ require (
 	github.com/natefinch/atomic v1.0.1
 	github.com/open-policy-agent/opa v1.22.2
 	github.com/ryanuber/go-glob v1.0.0
+	github.com/securesign/sigstore-observability-instrumentation/tracing v0.0.0-20261030133317-6b2d08ea1ae8
 	github.com/sigstore/cosign/v3 v3.0.6
 	github.com/sigstore/protobuf-specs v0.5.2
 	github.com/sigstore/rekor v1.5.3
