@@ -118,6 +118,11 @@ func main() {
 
 	flag.Parse()
 
+	// RHTAS Tracing - DO NOT REMOVE
+	// ========================================
+	setupTracingOrDie(ctx)
+	// ========================================
+
 	// If TUF has been disabled do not try to set it up.
 	if !*disableTUF {
 		// If they provided an alternate TUF root file to use, read it here.
